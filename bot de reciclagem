@@ -1,0 +1,57 @@
+import discord
+from discord.ext import commands
+import random
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='!', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Bot Sustentável conectado como {bot.user}')
+
+@bot.command()
+async def reciclar(ctx, item):
+
+    itens = {
+        "garrafa": "Garrafas plásticas devem ser recicladas no lixo plástico.",
+        "papel": "Papéis limpos podem ser reciclados no lixo de papel.",
+        "vidro": "Vidros devem ser colocados no lixo de vidro.",
+        "pilha": "Pilhas não devem ir no lixo comum.",
+        "lata": "Latas de alumínio podem ser recicladas."
+    }
+
+    item = item.lower()
+
+    if item in itens:
+        await ctx.send(itens[item])
+    else:
+        await ctx.send("Item não encontrado no sistema.")
+
+@bot.command()
+async def decomposicao(ctx):
+
+    tempos = [
+        "Uma garrafa plástica pode levar até 450 anos para se decompor.",
+        "O vidro pode levar mais de 4 mil anos.",
+        "Uma lata de alumínio leva cerca de 200 anos.",
+        "Papel leva entre 3 e 6 meses.",
+        "Chiclete pode levar 5 anos."
+    ]
+
+    await ctx.send(random.choice(tempos))
+
+@bot.command()
+async def artesanato(ctx):
+
+    ideias = [
+        "Você pode transformar garrafas PET em vasos de plantas.",
+        "Potes de vidro podem virar porta-lápis.",
+        "Caixas de papelão podem virar organizadores.",
+        "Latas podem ser usadas como porta-talheres."
+    ]
+
+    await ctx.send(random.choice(ideias))
+
+bot.run("SEU_TOKEN")
